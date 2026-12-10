@@ -1,0 +1,24 @@
+[
+  {
+    "id": "contoh-formulas",
+    "title": "Contoh — Soal Formulas berparameter",
+    "mode": "ujian",
+    "essayMode": "kertas",
+    "opensAt": "2027-01-15T08:00:00+07:00",
+    "closesAt": "2027-01-15T09:00:00+07:00",
+    "formUrl": "https://docs.google.com/forms/d/e/GANTI-DENGAN-FORM-ANDA/viewform",
+    "petunjuk": [
+      "Contoh: tiap peserta mendapat angka yang berbeda."
+    ],
+    "count": 4,
+    "versi": "9069e17b877a"
+  },
+  {
+    "id": "latihan-formulas",
+    "title": "Latihan — Soal Formulas (bisa diperiksa langsung)",
+    "mode": "latihan",
+    "essayMode": "kertas",
+    "count": 4,
+    "versi": "d53c1dc7eb4b"
+  }
+]
