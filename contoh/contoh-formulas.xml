@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contoh soal Formulas (qtype_formulas) untuk mencoba halaman-ujian.
+     Salin ke soal/ lalu jalankan: npm run pratinjau -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Contoh Formulas</text></category>
+  </question>
+
+  <!-- 1. Dua part numerik, satuan, dan jawaban dihitung di variabel global (tidak ikut terbit). -->
+  <question type="formulas">
+    <name><text>Gerak lurus beraturan</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Sebuah mobil bergerak lurus dengan kecepatan tetap \( {v} \) m/s selama \( {t} \) detik.</p>
+<p>{#1}</p><p>{#2}</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <varsrandom><text>v = {10:31:5}; t = {2, 3, 4, 5};</text></varsrandom>
+    <varsglobal><text>s = v * t;  # jarak (kunci, tidak dipakai di teks)
+skm = s / 1000;</text></varsglobal>
+    <answernumbering><text>abc</text></answernumbering>
+    <answers>
+      <partindex><text>0</text></partindex>
+      <placeholder><text>#1</text></placeholder>
+      <answermark><text>1</text></answermark>
+      <answertype><text>0</text></answertype>
+      <numbox><text>1</text></numbox>
+      <vars1><text></text></vars1>
+      <answer><text>s</text></answer>
+      <vars2><text></text></vars2>
+      <correctness><text>_relerr &lt; 0.01</text></correctness>
+      <unitpenalty><text>0.5</text></unitpenalty>
+      <postunit><text>m</text></postunit>
+      <ruleid><text>1</text></ruleid>
+      <otherrule><text></text></otherrule>
+      <subqtext format="html"><text><![CDATA[(a) Jarak yang ditempuh: {_0} {_u}]]></text></subqtext>
+      <feedback format="html"><text></text></feedback>
+    </answers>
+    <answers>
+      <partindex><text>1</text></partindex>
+      <placeholder><text>#2</text></placeholder>
+      <answermark><text>1</text></answermark>
+      <answertype><text>10</text></answertype>
+      <numbox><text>1</text></numbox>
+      <vars1><text></text></vars1>
+      <answer><text>skm</text></answer>
+      <vars2><text></text></vars2>
+      <correctness><text>_relerr &lt; 0.01</text></correctness>
+      <unitpenalty><text>1</text></unitpenalty>
+      <postunit><text></text></postunit>
+      <ruleid><text>1</text></ruleid>
+      <otherrule><text></text></otherrule>
+      <subqtext format="html"><text><![CDATA[(b) Nyatakan jarak itu dalam kilometer (boleh ditulis sebagai pecahan, mis. 3/40): {_0} km]]></text></subqtext>
+      <feedback format="html"><text></text></feedback>
+    </answers>
+  </question>
+
+  <!-- 2. Dua kotak isian dalam satu part: titik potong dua garis. -->
+  <question type="formulas">
+    <name><text>Titik potong dua garis</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Tentukan titik potong garis \( y = {a}x + {b} \) dan \( y = {=-c}x + {d} \).</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <varsrandom><text>a = {1:5}; c = {1:5}; b = {-6:7}; d = {-6:7};</text></varsrandom>
+    <varsglobal><text>x0 = (d - b) / (a + c);
+y0 = a * x0 + b;</text></varsglobal>
+    <answernumbering><text>abc</text></answernumbering>
+    <answers>
+      <partindex><text>0</text></partindex>
+      <placeholder><text></text></placeholder>
+      <answermark><text>1</text></answermark>
+      <answertype><text>10</text></answertype>
+      <numbox><text>2</text></numbox>
+      <vars1><text></text></vars1>
+      <answer><text>[x0, y0]</text></answer>
+      <vars2><text></text></vars2>
+      <correctness><text>_relerr &lt; 0.001</text></correctness>
+      <unitpenalty><text>1</text></unitpenalty>
+      <postunit><text></text></postunit>
+      <ruleid><text>1</text></ruleid>
+      <otherrule><text></text></otherrule>
+      <subqtext format="html"><text><![CDATA[\( x = \) {_0} &nbsp; \( y = \) {_1}]]></text></subqtext>
+      <feedback format="html"><text></text></feedback>
+    </answers>
+  </question>
+
+  <!-- 3. Formula aljabar: turunan. x = {…} adalah domain titik uji. -->
+  <question type="formulas">
+    <name><text>Turunan suku banyak</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Tentukan \( f'(x) \) jika \( f(x) = {k} x^{ {n} } + {m}x \).</p>
+<p>Tulis jawaban sebagai rumus dalam \(x\), misalnya <code>3*x^2 + 1</code>.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <varsrandom><text>k = {2:7}; n = {2:6}; m = {1:10};</text></varsrandom>
+    <varsglobal><text>x = {-5:6};</text></varsglobal>
+    <answernumbering><text>abc</text></answernumbering>
+    <answers>
+      <partindex><text>0</text></partindex>
+      <placeholder><text></text></placeholder>
+      <answermark><text>1</text></answermark>
+      <answertype><text>1000</text></answertype>
+      <numbox><text>1</text></numbox>
+      <vars1><text></text></vars1>
+      <answer><text>"k*n*x^(n-1) + m"</text></answer>
+      <vars2><text></text></vars2>
+      <correctness><text>_relerr &lt; 1e-6</text></correctness>
+      <unitpenalty><text>1</text></unitpenalty>
+      <postunit><text></text></postunit>
+      <ruleid><text>1</text></ruleid>
+      <otherrule><text></text></otherrule>
+      <subqtext format="html"><text><![CDATA[\( f'(x) = \) {_0}]]></text></subqtext>
+      <feedback format="html"><text></text></feedback>
+    </answers>
+  </question>
+
+  <!-- 4. Soal biasa tetap didukung. -->
+  <question type="multichoice">
+    <name><text>Limit dasar</text></name>
+    <questiontext format="html"><text><![CDATA[<p>\( \lim_{x\to 0} \frac{\sin x}{x} = \)</p>]]></text></questiontext>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answer fraction="100"><text>1</text></answer>
+    <answer fraction="0"><text>0</text></answer>
+    <answer fraction="0"><text>\( \infty \)</text></answer>
+  </question>
+</quiz>

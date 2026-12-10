@@ -1,0 +1,19 @@
+[
+  {
+    "id": "contoh-formulas",
+    "title": "Contoh — Soal Formulas berparameter",
+    "file": "contoh-formulas.xml",
+    "mode": "ujian",
+    "opensAt": "2027-01-15T08:00:00+07:00",
+    "closesAt": "2027-01-15T09:00:00+07:00",
+    "formUrl": "https://docs.google.com/forms/d/e/GANTI-DENGAN-FORM-ANDA/viewform",
+    "sandi": true,
+    "petunjuk": ["Contoh: tiap peserta mendapat angka yang berbeda."]
+  },
+  {
+    "id": "latihan-formulas",
+    "title": "Latihan — Soal Formulas (bisa diperiksa langsung)",
+    "file": "contoh-formulas.xml",
+    "mode": "latihan"
+  }
+]

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+pratinjau/
+hasil-*.csv
+hasil-*.json
+
+# Soal asli (XML) dan daftar peserta TIDAK PERNAH di-commit.
+# Yang diterbitkan hanya public/data/ (terenkripsi bila "sandi": true).
+soal/*.xml
+soal/peserta.csv
+soal/respons*.csv
+soal/jawaban/

@@ -1,0 +1,129 @@
+:root {
+  --fg: #1d2330;
+  --muted: #5f6b7a;
+  --line: #dde2ea;
+  --bg: #f6f7f9;
+  --card: #fff;
+  --accent: #1f5fbf;
+  --ok: #1d7a46;
+  --warn: #a86a00;
+  --bad: #b3261e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.55;
+}
+body { margin: 0; }
+.topbar { background: var(--accent); padding: 0.7rem 1.2rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+.topbar nav { display: flex; gap: 1rem; }
+.topbar nav a { font-weight: 400; opacity: 0.9; }
+.topbar nav a:hover { opacity: 1; text-decoration: underline; }
+main { max-width: 820px; margin: 0 auto; padding: 1.2rem; }
+a { color: var(--accent); }
+h1 { font-size: 1.5rem; }
+h2.category { font-size: 1.1rem; margin-top: 2rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+
+.quiz-list { list-style: none; padding: 0; }
+.quiz-list li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.6rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.badge { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+.peserta { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.peserta input { flex: 1; min-width: 200px; }
+.note { color: var(--muted); font-size: 0.9rem; }
+
+.question { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.qhead { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.4rem; }
+.qhead span { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.qtext { overflow-x: auto; }
+.qtext p:first-child { margin-top: 0; }
+
+.options { display: grid; gap: 0.3rem; margin-top: 0.6rem; }
+.option { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0.5rem; border-radius: 6px; cursor: pointer; }
+.option:hover { background: var(--bg); }
+.option span p { margin: 0; }
+
+input[type="text"], textarea, select {
+  font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+input.short { width: 220px; margin-top: 0.5rem; }
+textarea { width: 100%; box-sizing: border-box; margin-top: 0.5rem; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+.preview-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+.preview { min-height: 2rem; padding: 0.5rem; border: 1px dashed var(--line); border-radius: 6px; overflow-x: auto; }
+
+table.matching { border-collapse: collapse; margin-top: 0.5rem; }
+table.matching td { padding: 0.3rem 0.8rem 0.3rem 0; }
+table.matching td p { margin: 0; }
+
+.result:empty { display: none; }
+.result { margin-top: 0.6rem; padding: 0.4rem 0.6rem; border-radius: 6px; font-size: 0.9rem; }
+.result.ok { background: #e6f4ec; color: var(--ok); }
+.result.partial { background: #fff4e0; color: var(--warn); }
+.result.wrong { background: #fbe9e7; color: var(--bad); }
+.result.manual { background: var(--bg); color: var(--muted); }
+
+.actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+button { font: inherit; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: var(--accent); }
+.summary { font-weight: 600; }
+
+/* --- ujian terjadwal --- */
+.sched { color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0; }
+.badge.buka { color: var(--ok); font-weight: 600; }
+.badge.tutup { color: var(--bad); }
+.countdown { font-size: 2.4rem; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+.timebar { position: sticky; top: 0; z-index: 5; background: var(--accent); color: #fff; padding: 0.45rem 0.9rem; border-radius: 0 0 8px 8px; font-variant-numeric: tabular-nums; font-weight: 600; margin-bottom: 0.6rem; }
+.timebar.warn { background: var(--warn); }
+.timebar.over { background: var(--bad); }
+.instructions { background: #eef3fb; border: 1px solid #cfdcf2; border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.95rem; }
+.instructions ol { margin: 0.4rem 0 0; padding-left: 1.3rem; }
+.paper-note { margin-top: 0.7rem; padding: 0.5rem 0.7rem; background: #fff8e6; border: 1px dashed #e6c77a; border-radius: 6px; color: #7a5600; font-size: 0.9rem; }
+.closed { background: #fbe9e7; color: var(--bad); padding: 0.6rem 0.8rem; border-radius: 6px; }
+.error { color: var(--bad); }
+button.link { background: none; border: none; color: var(--muted); padding: 0.2rem 0.5rem; font-size: 0.85rem; justify-self: start; text-decoration: underline; }
+a.button { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); text-decoration: none; }
+a.button.secondary { background: #fff; color: var(--accent); }
+button:disabled { opacity: 0.6; cursor: default; }
+td.num { color: var(--muted); white-space: nowrap; }
+.pratinjau { background: #b3261e; color: #fff; font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 6px; }
+.qtext img, .option img, table.matching img { max-width: 100%; height: auto; }
+
+/* Petunjuk teknis */
+.petunjuk h2 { font-size: 1.15rem; margin-top: 1.8rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+.petunjuk h3 { font-size: 1rem; margin: 1.2rem 0 0.3rem; }
+.petunjuk li { margin: 0.25rem 0; }
+.petunjuk .lead { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table.jadwal { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: var(--card); }
+table.jadwal th, table.jadwal td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+table.jadwal th { background: var(--bg); }
+table.jadwal tr.gladi td { color: var(--muted); font-style: italic; }
+@media (max-width: 600px) {
+  table.jadwal thead { display: none; }
+  table.jadwal, table.jadwal tbody, table.jadwal tr, table.jadwal td { display: block; width: 100%; box-sizing: border-box; }
+  table.jadwal tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 0.7rem; overflow: hidden; }
+  table.jadwal td { border: none; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
+  table.jadwal td:last-child { border-bottom: none; }
+  table.jadwal td::before { content: attr(data-label); font-weight: 600; color: var(--muted); font-style: normal; }
+}
+
+/* --- soal Formulas --- */
+.formulas .qtext { margin-bottom: 0.4rem; }
+.fpartwrap { margin: 0.6rem 0 0.8rem; padding-left: 0.2rem; }
+.fpart p { margin: 0.3rem 0; }
+input.fbox { width: 150px; margin: 0.15rem 0.25rem; font-family: ui-monospace, monospace; }
+input.fbox.unit { width: 80px; }
+input.fbox.invalid { border-color: var(--bad); background: #fff6f5; }
+.fhint { font-size: 0.8rem; color: var(--muted); }
+.fmsg { font-size: 0.85rem; color: var(--bad); }
+.fmsg:empty { display: none; }
+.ferror { color: var(--bad); font-size: 0.85rem; }
+.result ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+
+/* --- kode jawaban --- */
+.kode { background: var(--card); border: 2px solid var(--accent); border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; }
+.kode-teks { font-size: 0.8rem; word-break: break-all; }
+.kode-status { color: var(--ok); font-weight: 600; }
+.kode .actions { margin: 0.6rem 0 0.3rem; }
+.error { color: var(--bad); }
