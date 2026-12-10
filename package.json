@@ -12,7 +12,7 @@
     "nilai": "node scripts/nilai.ts",
     "pratinjau": "PRATINJAU=1 node scripts/convert.ts && PRATINJAU=1 vite",
     "cek": "node scripts/cek.ts",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {
     "katex": "^0.16.22"
