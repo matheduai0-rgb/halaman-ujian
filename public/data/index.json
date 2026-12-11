@@ -1,7 +1,7 @@
 [
   {
-    "id": "contoh-formulas",
-    "title": "Contoh — Soal Formulas berparameter",
+    "id": "mathera-tahap2",
+    "title": "Mathera Tahap 2",
     "mode": "ujian",
     "essayMode": "kertas",
     "opensAt": "2027-01-15T08:00:00+07:00",
@@ -10,8 +10,8 @@
     "petunjuk": [
       "Contoh: tiap peserta mendapat angka yang berbeda."
     ],
-    "count": 4,
-    "versi": "9069e17b877a"
+    "count": 20,
+    "versi": "aafa1d6e4933"
   },
   {
     "id": "latihan-formulas",
