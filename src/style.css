@@ -127,3 +127,6 @@ input.fbox.invalid { border-color: var(--bad); background: #fff6f5; }
 .kode-status { color: var(--ok); font-weight: 600; }
 .kode .actions { margin: 0.6rem 0 0.3rem; }
 .error { color: var(--bad); }
+.fchoices { margin: 0.3rem 0; }
+.fchoices .link { justify-self: start; }
+select.fchoice { margin: 0.15rem 0.25rem; max-width: 100%; }

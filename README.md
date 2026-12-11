@@ -124,6 +124,7 @@ Contoh lengkap ada di [`contoh/contoh-formulas.xml`](contoh/contoh-formulas.xml)
   - `{#1}` untuk posisi bagian.
   - `{_0}`, `{_1}`, … untuk kotak isian dan `{_u}` untuk satuan.
   - Bagian tanpa placeholder ditaruh di akhir. Kotak yang tidak disebut di teks ditambahkan di belakangnya.
+  - **Kotak pilihan** dari variabel list: `{_0:daftar}` atau `{_0:daftar:MCE}` (dropdown), `{_0:daftar:MC}` (tombol radio), akhiran `S` untuk mengacak urutan (`MCS`, `MCES`). Urutan acaknya berbeda per peserta, dan tetap sama saat dinilai. Kolom *answer* berisi **indeks** opsi yang benar pada daftar asli (mulai dari 0), sama seperti di Moodle. Opsi boleh berisi LaTeX, mis. `join("", "\\(", str(U), "\\)")`; pada dropdown LaTeX tampil sebagai teks, jadi pakai `:MC`/`:MCS` untuk opsi berumus.
 - **Jenis jawaban:**
   - `0` bilangan (`2,5` atau `2.5`)
   - `10` ekspresi numerik (`3/4`, `2^0.5`)
@@ -135,7 +136,9 @@ Contoh lengkap ada di [`contoh/contoh-formulas.xml`](contoh/contoh-formulas.xml)
   - Dengan `ruleid` 1, awalan SI diterima dan dikonversi (`km`, `cm^2`, …).
   - `unitpenalty` mengurangi nilai kalau satuannya salah.
 
-**Belum didukung:** kotak pilihan `{_0:list}` (tampil sebagai isian), `otherrule` (konversi satuan tambahan), dan *penalty*/percobaan berulang.
+Tag `<script>` di teks soal Moodle dibuang saat konversi (halaman ini tidak menjalankannya).
+
+**Belum didukung:** `otherrule` (konversi satuan tambahan) dan *penalty*/percobaan berulang.
 
 ⚠️ **Jangan tampilkan jawaban di teks soal.** `npm run soal` memberi peringatan kalau ada variabel terbit yang nilainya sama dengan jawaban acuan. Hitung jawaban di variabel global yang **tidak** dipakai di teks, atau langsung di kolom *answer*.
 

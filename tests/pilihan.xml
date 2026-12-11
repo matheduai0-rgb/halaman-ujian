@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Soal uji: kotak pilihan Formulas ({_n:daftar:MC…}). Dipakai tests/pilihan.test.ts. -->
+<quiz>
+  <question type="formulas">
+    <name><text>Akar kompleks (MCS)</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Salah satu akar \(x^2+bx+c=0\) adalah \({p} + i\sqrt{{q}}\). Nilai \(b+c\) adalah …</p><script>alert(1)</script>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <varsrandom><text>p={2,3,4};
+q={2,3,5,7};</text></varsrandom>
+    <varsglobal><text><![CDATA[J = p**2 + q - 2*p;
+U = -p**2 - q;
+W = p**2 + q;
+PP = [join("", "\\(", str(U), "\\)"), join("", "\\(", str(W), "\\)"), join("", "\\(", str(J), "\\)")];
+kunci = 2;]]></text></varsglobal>
+    <answernumbering><text>none</text></answernumbering>
+    <answers>
+      <partindex><text>0</text></partindex>
+      <placeholder><text></text></placeholder>
+      <answermark><text>1</text></answermark>
+      <answertype><text>0</text></answertype>
+      <numbox><text>1</text></numbox>
+      <vars1><text></text></vars1>
+      <answer><text>kunci</text></answer>
+      <vars2><text></text></vars2>
+      <correctness><text><![CDATA[_relerr < 0.01]]></text></correctness>
+      <unitpenalty><text>1</text></unitpenalty>
+      <postunit><text></text></postunit>
+      <ruleid><text>1</text></ruleid>
+      <otherrule><text></text></otherrule>
+      <subqtext format="html"><text><![CDATA[<pre>{_0:PP:MCS}</pre>]]></text></subqtext>
+      <feedback format="html"><text></text></feedback>
+    </answers>
+  </question>
+
+  <question type="formulas">
+    <name><text>Dropdown + isian</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Diketahui \(f(x) = {a}x + 1\).</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <varsrandom><text>a={2:6};</text></varsrandom>
+    <varsglobal><text>jenis = ["naik", "turun", "konstan"];</text></varsglobal>
+    <answernumbering><text>none</text></answernumbering>
+    <answers>
+      <partindex><text>0</text></partindex>
+      <placeholder><text></text></placeholder>
+      <answermark><text>2</text></answermark>
+      <answertype><text>0</text></answertype>
+      <numbox><text>2</text></numbox>
+      <vars1><text></text></vars1>
+      <answer><text>[0, a + 1]</text></answer>
+      <vars2><text></text></vars2>
+      <correctness><text>(_0 == 0) * 0.5 + (_1 == a + 1) * 0.5</text></correctness>
+      <unitpenalty><text>1</text></unitpenalty>
+      <postunit><text></text></postunit>
+      <ruleid><text>1</text></ruleid>
+      <otherrule><text></text></otherrule>
+      <subqtext format="html"><text><![CDATA[<p>Fungsi ini {_0:jenis} dan \(f(1)=\) {_1}</p>]]></text></subqtext>
+      <feedback format="html"><text></text></feedback>
+    </answers>
+  </question>
+</quiz>

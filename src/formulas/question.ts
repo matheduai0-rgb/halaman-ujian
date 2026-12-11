@@ -7,6 +7,7 @@ import {
   FUNCS, FormulasError, ev, evalExpr, fmtValue, isList, isSet, makeRng, newScope, parseExpr, run,
   type Node, type Value,
 } from "./lang.ts";
+import { seededOrder } from "../shuffle.ts";
 
 /** Nomor peserta dinormalkan: huruf besar, tanpa spasi. */
 export const normNomor = (s: string) => s.trim().toUpperCase().replace(/\s+/g, "");
@@ -84,6 +85,44 @@ export function layout(q: Formulas, v: Variant): { main: string; slots: Map<stri
 }
 
 export const partHtml = (q: Formulas, v: Variant, i: number) => substitute(q.parts[i].html, v.parts[i]);
+
+// ---------------------------------------------------------------- kotak pilihan
+
+/**
+ * Kotak pilihan qtype_formulas: {_n:daftar} atau {_n:daftar:MC|MCE}, akhiran S = diacak.
+ *   {_0:pil}        dropdown          {_0:pil:MC}   tombol radio
+ *   {_0:pil:MCE}    dropdown          {_0:pil:MCS}  radio, urutan diacak (MCES: dropdown diacak)
+ * Jawaban peserta = indeks opsi pada daftar ASLI (0, 1, …), sama seperti di Moodle,
+ * sehingga kolom answer berisi indeks opsi yang benar.
+ */
+export interface ChoiceBox {
+  varName: string;
+  dropdown: boolean;
+  shuffle: boolean;
+}
+
+export const CHOICE_RE = /\{_(\d+):([A-Za-z]\w*)(?::(MC)(E?)(S?))?\}/g;
+
+/** Kotak pilihan dalam teks part, per nomor kotak. */
+export function choiceBoxes(html: string): Map<number, ChoiceBox> {
+  const out = new Map<number, ChoiceBox>();
+  for (const m of html.matchAll(CHOICE_RE))
+    out.set(Number(m[1]), { varName: m[2], dropdown: !m[3] || m[4] === "E", shuffle: m[5] === "S" });
+  return out;
+}
+
+/** Teks opsi (HTML) kotak pilihan pada varian ini. */
+export function choiceOptions(v: Variant, i: number, c: ChoiceBox): string[] {
+  const val = v.parts[i].get(c.varName);
+  if (val === undefined) throw new FormulasError(`daftar pilihan "${c.varName}" tidak ditemukan`);
+  if (!isList(val) || !val.length) throw new FormulasError(`"${c.varName}" harus berupa daftar (list) yang tidak kosong`);
+  return val.map((x) => (typeof x === "string" ? x : fmtValue(x)));
+}
+
+/** Urutan tampil opsi (indeks asli). Pengacakan (S) berbeda per peserta, tetap sama saat dinilai. */
+export function choiceOrder(quizId: string, qid: string, nomor: string, i: number, box: number, n: number, shuffle: boolean): number[] {
+  return shuffle ? seededOrder(n, `${seedOf(quizId, qid, nomor)}|mc${i}_${box}`) : [...Array(n).keys()];
+}
 
 // ---------------------------------------------------------------- jawaban peserta
 
@@ -214,10 +253,22 @@ export function gradePart(q: Formulas, v: Variant, i: number, ans: FormulasAnswe
   if (!k) throw new Error(`soal ${q.id}: kunci tidak ada`);
   const scope = newScope(makeRng(`${seed}|grade${i}`), "global", v.parts[i]);
   const model = asList(evalExpr(k.answer, scope), p.numBox);
-  const modelText = model.map(fmtValue).join("; ");
+  const choices = choiceBoxes(p.html);
+  const optionsOf = (b: number) => (choices.has(b) ? choiceOptions(v, i, choices.get(b)!) : null);
+  const modelText = model
+    .map((m, b) => {
+      const opts = optionsOf(b);
+      // kotak pilihan: tampilkan juga teks opsinya, mis. "3 [\(-13\)]"
+      return opts && typeof m === "number" && opts[m] !== undefined ? `${fmtValue(m)} [${opts[m].replace(/<[^>]*>/g, "")}]` : fmtValue(m);
+    })
+    .join("; ");
   const res = { fraction: 0, mark: 0, max: p.mark, model: modelText, note: "" };
   const raw = Array.from({ length: p.numBox }, (_, b) => ans?.[`${i}_${b}`] ?? "");
   if (raw.every((r) => !r.trim())) return { ...res, note: "kosong" };
+  for (const [b] of choices) {
+    const r = raw[b]?.trim();
+    if (r && !(/^\d+$/.test(r) && Number(r) < optionsOf(b)!.length)) return { ...res, note: `pilihan tidak valid pada kotak ${b + 1}` };
+  }
 
   // satuan
   let factor = 1, unitOk = true;

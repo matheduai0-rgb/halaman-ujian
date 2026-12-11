@@ -1,8 +1,8 @@
 [
   {
-    "id": "contoh-formulas",
-    "title": "Contoh — Soal Formulas berparameter",
-    "file": "contoh-formulas.xml",
+    "id": "mathera-tahap2",
+    "title": "Mathera Tahap 2",
+    "file": "master_soal_tahap2.xml",
     "mode": "ujian",
     "opensAt": "2027-01-15T08:00:00+07:00",
     "closesAt": "2027-01-15T09:00:00+07:00",

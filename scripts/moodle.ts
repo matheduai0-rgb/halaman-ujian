@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { EssayMode, Formulas, FormulasPart, Mode, Question } from "../src/types.ts";
 import { parseExpr, parseProgram, pruneProgram, varsOf } from "../src/formulas/lang.ts";
+import { choiceBoxes } from "../src/formulas/question.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const srcDir = join(root, "soal");
@@ -64,6 +65,8 @@ function html(node: any): string {
     for (const ref of new Set([name, encodeURIComponent(name), encodeURI(name)]))
       out = out.split(`@@PLUGINFILE@@/${ref}`).join(uri);
   }
+  // Skrip Moodle (mis. pengubah desimal) tidak dijalankan halaman ini; dibuang agar data bersih.
+  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   if (out.includes("@@PLUGINFILE@@")) console.warn(`  ! ada file @@PLUGINFILE@@ yang tidak ditemukan di XML`);
   return out;
 }
@@ -191,9 +194,10 @@ export function loadQuestionsFrom(paths: string[], withKey: boolean): Question[]
 
 // ---------------------------------------------------------------- Formulas (qtype_formulas)
 
-/** Nama variabel yang dirujuk teks: {a}, {a[0]}, {=ekspresi}. */
+/** Nama variabel yang dirujuk teks: {a}, {a[0]}, {=ekspresi}, dan daftar kotak pilihan {_0:daftar}. */
 function textVars(html: string): Set<string> {
   const out = new Set<string>();
+  for (const c of choiceBoxes(html).values()) out.add(c.varName);
   for (const m of html.matchAll(/\{=([^{}]+)\}|\{([A-Za-z]\w*)(?:\[\d+\])*\}/g)) {
     if (m[2]) out.add(m[2]);
     else
@@ -261,7 +265,11 @@ function convertFormulas(q: any, base: any, withKey: boolean): Formulas {
     const text = html(a.subqtext);
     const at = num(txt(a.answertype), 0);
     if (![0, 10, 100, 1000].includes(at)) throw new Error(`soal "${name}" part ${i + 1}: answertype ${at} tidak dikenal`);
-    if (/\{_\d+:/.test(text)) console.warn(`  ! "${name}" part ${i + 1}: kotak pilihan {_n:list} belum didukung (tampil sebagai isian)`);
+    const choices = choiceBoxes(text);
+    for (const m of text.matchAll(/\{_(\d+):[^}]*\}/g))
+      if (!choices.has(Number(m[1]))) throw new Error(`soal "${name}" part ${i + 1}: kotak pilihan ${m[0]} tidak dikenali (bentuk: {_0:daftar}, {_0:daftar:MC}, :MCE, :MCS, :MCES)`);
+    for (const b of choices.keys())
+      if (b >= Math.max(1, num(txt(a.numbox), 1))) throw new Error(`soal "${name}" part ${i + 1}: kotak {_${b}} melebihi numbox`);
     const vars1 = full[i].vars1;
     // Pangkas vars1: hanya yang perlu untuk teks part (+ domain variabel aljabar).
     const need = new Set([...textVars(text), ...setVars(vars1)]);

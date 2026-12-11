@@ -5,7 +5,7 @@ import type { AnswerSheet, Answer, Formulas, FormulasAnswer, Question, Quiz, Qui
 import { grade } from "./grade.ts";
 import { decryptJSON, normalizePassword } from "./crypto.ts";
 import {
-  ANSWER_TYPES, algebraicVars, gradeFormulas, layout, makeVariant, normNomor, partHtml, validate, type Variant,
+  ANSWER_TYPES, algebraicVars, choiceBoxes, choiceOptions, choiceOrder, gradeFormulas, layout, makeVariant, normNomor, partHtml, validate, type ChoiceBox, type Variant,
 } from "./formulas/question.ts";
 import { encodeSubmission, hashVarian } from "./jawaban.ts";
 import { LETTERS, optionOrder } from "./shuffle.ts";
@@ -120,6 +120,56 @@ async function showHome() {
 // ---------- soal Formulas ----------
 const BOX_HINT: Record<number, string> = { 0: "bilangan", 10: "mis. 3/4", 100: "mis. sqrt(2)/2", 1000: "rumus" };
 
+/**
+ * Kotak pilihan Formulas ({_0:daftar:MC} dsb.): tombol radio atau dropdown.
+ * Nilai yang disimpan = indeks opsi pada daftar asli (teks "0", "1", …).
+ */
+function choiceEl(
+  q: Formulas, v: Variant, quizId: string, nomor: string, i: number, b: number, c: ChoiceBox,
+  key: string, value: string, locked: boolean, set: (val: string) => void,
+): HTMLElement {
+  let opts: string[];
+  try {
+    opts = choiceOptions(v, i, c);
+  } catch (e) {
+    return h("span", { className: "ferror" }, `[kotak pilihan: ${(e as Error).message}]`);
+  }
+  const order = choiceOrder(quizId, q.id, nomor, i, b, opts.length, c.shuffle);
+  const label = `pilihan bagian ${i + 1}`;
+  if (c.dropdown) {
+    // <option> tidak bisa memuat HTML/LaTeX: tampilkan teksnya saja.
+    const sel = h("select", { className: "fchoice", disabled: locked },
+      h("option", { value: "" }, "— pilih —"),
+      ...order.map((orig) => {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = opts[orig];
+        return h("option", { value: String(orig), selected: value === String(orig) }, tmp.textContent ?? "");
+      }));
+    sel.setAttribute("aria-label", label);
+    sel.addEventListener("change", () => set(sel.value));
+    return sel;
+  }
+  const box = h("div", { className: "options fchoices" });
+  box.setAttribute("role", "radiogroup");
+  box.setAttribute("aria-label", label);
+  order.forEach((orig, k) => {
+    const input = h("input", { type: "radio", name: `${q.id}-${key}`, checked: value === String(orig), disabled: locked });
+    input.addEventListener("change", () => set(String(orig)));
+    const lab = h("label", { className: "option" }, input, h("b", {}, `${LETTERS[k]}. `));
+    lab.insertAdjacentHTML("beforeend", `<span>${opts[orig]}</span>`);
+    box.append(lab);
+  });
+  if (!locked) {
+    const clear = h("button", { className: "link", type: "button" }, "Kosongkan pilihan");
+    clear.addEventListener("click", () => {
+      box.querySelectorAll("input").forEach((x) => (x.checked = false));
+      set("");
+    });
+    box.append(clear);
+  }
+  return box;
+}
+
 /** Teks soal Formulas (varian peserta) lengkap dengan kotak isian. */
 function renderFormulas(q: Formulas, v: Variant, quiz: QuizMeta, saved: AnswerSheet, locked: boolean, onChange: () => void): HTMLElement {
   const cur = (saved.ans[q.id] && typeof saved.ans[q.id] === "object" && !Array.isArray(saved.ans[q.id])
@@ -137,15 +187,33 @@ function renderFormulas(q: Formulas, v: Variant, quiz: QuizMeta, saved: AnswerSh
     const msg = h("div", { className: "fmsg" });
     const alg = algebraicVars(v.parts[i]);
     let html = partHtml(q, v, i);
-    const has = (k: string) => html.includes(`{${k}}`);
+    // {_0} atau kotak pilihan {_0:daftar:MC…}
+    const has = (k: string) => html.includes(`{${k}}`) || html.includes(`{${k}:`);
     const missing: string[] = [];
     for (let b = 0; b < p.numBox; b++) if (!has(`_${b}`)) missing.push(`{_${b}}`);
     if (p.unit && !has("_u")) missing.push("{_u}");
     html += missing.length ? " " + missing.join(" ") : "";
+    const choices = choiceBoxes(p.html);
+    // Moodle sering membungkus kotak pilihan dengan <pre>; buang agar opsi tampil normal.
+    html = html.replace(/<pre[^>]*>\s*(\{_\d+:[^}]*\})\s*<\/pre>/g, "$1");
     box.innerHTML = html.replace(/\{_(\d+|u)(?::[^}]*)?\}/g, (_m, k) => `<span data-box="${i}_${k}"></span>`);
+    const store = (key: string, value: string) => {
+      const a = { ...((saved.ans[q.id] as FormulasAnswer) ?? {}) };
+      if (value.trim()) a[key] = value;
+      else delete a[key];
+      if (Object.keys(a).length) saved.ans[q.id] = a;
+      else delete saved.ans[q.id];
+      save(quiz.id, saved);
+      onChange();
+    };
     box.querySelectorAll<HTMLElement>("span[data-box]").forEach((slot) => {
       const key = slot.dataset.box!;
       const isUnit = key.endsWith("_u");
+      const choice = isUnit ? undefined : choices.get(Number(key.split("_")[1]));
+      if (choice) {
+        slot.replaceWith(choiceEl(q, v, quiz.id, saved.peserta.nim, i, Number(key.split("_")[1]), choice, key, cur[key] ?? "", locked, (val) => store(key, val)));
+        return;
+      }
       const input = h("input", {
         type: "text",
         className: isUnit ? "fbox unit" : "fbox",
@@ -164,20 +232,15 @@ function renderFormulas(q: Formulas, v: Variant, quiz: QuizMeta, saved: AnswerSh
         msg.textContent = errs.length ? `⚠ ${errs[0]}` : "";
       };
       input.addEventListener("input", () => {
-        const a = { ...((saved.ans[q.id] as FormulasAnswer) ?? {}) };
-        if (input.value.trim()) a[key] = input.value;
-        else delete a[key];
-        if (Object.keys(a).length) saved.ans[q.id] = a;
-        else delete saved.ans[q.id];
-        save(quiz.id, saved);
+        store(key, input.value);
         check();
-        onChange();
       });
       slot.replaceWith(input);
       if (input.value) queueMicrotask(check);
     });
+    const onlyChoices = choices.size >= p.numBox && !p.unit;
     const hint = h("div", { className: "fhint" },
-      `Jenis jawaban: ${ANSWER_TYPES[p.answerType]}` +
+      (onlyChoices ? "Pilih satu jawaban" : `Jenis jawaban: ${ANSWER_TYPES[p.answerType]}`) +
         (p.answerType === 1000 && alg.length ? ` (variabel: ${alg.join(", ")})` : "") +
         (p.mark !== 1 || q.parts.length > 1 ? ` · ${p.mark} poin` : ""));
     return h("div", { className: "fpartwrap", id: `${q.id}-p${i}` }, box, hint, msg);
